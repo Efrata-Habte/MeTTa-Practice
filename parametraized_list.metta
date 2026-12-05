@@ -9,15 +9,49 @@
 (: Red Color)
 (: Green Color)
 
-!(Cons Red (Cons Green (Cons Blue Nil)))
-!(get-type (Cons Red (Cons Green (Cons Blue Nil)))) ; Blue is unknown but allowed to pretend to be a Color
+(= (colors) (Cons Red (Cons Green (Cons Blue Nil))))
+(= (list) (Cons 3 (Cons 2 (Cons 1 Nil))))
+
+!(get-type (colors)) ; Blue is unknown but allowed to pretend to be a Color
 
 ; List utility functions
 
 ; Length 
 (: length (-> (List $t) Number))
 (= (length Nil) 0)
-(= (length (Cons $h $t)) (+ 1 (length $t)))
+(= (length (Cons $h $tail)) (+ 1 (length $tail)))
 
-(= (list) (Cons 3 (Cons 2 (Cons 1 Nil))))
 !(length (list))
+
+; Sort
+
+; Reverse
+; (: reverse (-> (List $t) (List $t) (List $t)))  ; I don't know why but it crashes when I add this line of code
+(= (reverse Nil $acc) $acc)
+(= (reverse (Cons $h $tail) $acc) (reverse $tail (Cons $h $acc))) 
+
+!(reverse (list) Nil)
+!(reverse (colors) Nil)
+
+; Get by index (0 indexed)
+;(: get (-> (List $t) Number $t))
+(= (get Nil $index) (Error (get Nil $index) "Index out of bound."))
+(= (get (Cons $h $tail) $index)
+    (if (< $index 0) (Error (get (Cons $h $tail) $index) "Index out of bound / Negative index")
+        (if (== $index 0) $h (get $tail (- $index 1)))
+    )
+)
+
+!(get (list) 2)
+!(get (list) 1)
+
+; Delete by index
+(: delete (-> (List $t) Number (List $t)))
+(= (delete Nil $index) (Error (delete Nil $index) "Index out of bound."))
+(= (delete (Cons $h $tail) $index)
+    (if (< $index 0) (Error (delete (Cons $h $tail) $index) "Index out of bound / Negative index")
+        (if (== $index 0) $tail (Cons $h (delete $tail (- $index 1))))
+    )
+)
+
+!(delete (list) 1)
