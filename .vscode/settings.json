@@ -1,0 +1,11 @@
+{
+  "files.associations": {
+    "*.metta": "metta"
+  },
+  "code-runner.executorMap": {
+    "metta": "cd $dir && \"$workspaceRoot/.venv/bin/metta\" $fileName"
+  },
+  "code-runner.executorMapByFileExtension": {
+    ".metta": "cd $dir && \"$workspaceRoot/.venv/bin/metta\" $fileName"
+  }
+}
