@@ -24,6 +24,8 @@
 !(length (list))
 
 ; Sort
+(: sort (-> (List $t) (List $t)))
+(= (sort (  )))
 
 ; Reverse
 ; (: reverse (-> (List $t) (List $t) (List $t)))  ; I don't know why but it crashes when I add this line of code
@@ -45,7 +47,7 @@
 !(get (list) 2)
 !(get (list) 1)
 
-; Delete by index
+; Delete at index
 (: delete (-> (List $t) Number (List $t)))
 (= (delete Nil $index) (Error (delete Nil $index) "Index out of bound."))
 (= (delete (Cons $h $tail) $index)
@@ -55,3 +57,30 @@
 )
 
 !(delete (list) 1)
+
+; Search and delete in sorted list
+
+; Search and delete in unsorted list
+(: search-delete-unsorted (-> (List $t) $target (List $t)))
+(= (search-delete-unsorted Nil $target) "There is no such kind of element.")
+(= (search-delete-unsorted (Cons $h $tail) $target) 
+    (if (== $target $h) $tail (Cons $h (search-delete-unsorted $tail $target)))
+)
+
+!(search-delete-unsorted (colors) Red)
+
+; Join lists
+(: join (-> (List $t) (List $t) (List $t) (List $t)))
+(= (join ))
+
+; Insert at index
+(: insert (-> (List $t) $target Number))
+(= (insert ))
+
+; pop and push
+(: pop (-> (List $t) (List $t)))
+
+(: push (-> (List $t) (List $t)))
+
+; sort insert
+
