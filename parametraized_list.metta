@@ -13,6 +13,13 @@
 
 (= (colors) (Cons Red (Cons Green (Cons Blue Nil)))) ; Blue is unknown but allowed to pretend to be a Color
 (= (list) (Cons 3 (Cons 2 (Cons 1 Nil))))
+(= (fruits) (Cons "banana" (Cons "kiwi" (Cons "apple" Nil))))
+
+; Comparison rules
+(= (num-le $a $b) (<= $a $b))
+(= (str-le $a $b) ((py-atom operator.le) $a $b))
+(= (num-l $a $b) (< $a $b))
+(= (str-l $a $b) ((py-atom operator.l) $a $b))
 
 ; List utility functions
 
@@ -24,16 +31,19 @@
 !(length (list))
 
 ; sort insert
-(: sort-insert (-> $x (List $t) (List $t)))
-(= (sort-insert $x Nil) (Cons $x Nil))
-(= (sort-insert $x (Cons $h $tail)) 
-    (if (<= $x $h) (Cons $x (Cons $h $tail)) (Cons $h (sort-insert $x $tail)))
+;(: sort-insert (-> $le $x (List $t) (List $t)))
+(= (sort-insert $le $x Nil) (Cons $x Nil))
+(= (sort-insert $le $x (Cons $h $tail)) 
+    (if ($le $x $h) (Cons $x (Cons $h $tail)) (Cons $h (sort-insert $le $x $tail)))
 )
 
 ; Insertion-Sort
-(: insertion-sort (-> (List $t) (List $t)))
-(= (insertion-sort Nil) Nil)
-(= (insertion-sort (Cons $h $tail)) (sort-insert $h (insertion-sort $tail)))
+;(: insertion-sort (-> $le (List $t) (List $t)))
+(= (insertion-sort $le Nil) Nil)
+(= (insertion-sort $le (Cons $h $tail)) (sort-insert $le $h (insertion-sort $le $tail)))
+
+!(insertion-sort str-le (fruits))
+!(insertion-sort num-le (list))
 
 ; Reverse
 ; (: reverse (-> (List $t) (List $t) (List $t)))  ; I don't know why but it crashes when I add this line of code
@@ -67,6 +77,17 @@
 !(delete (list) 1)
 
 ; Search and delete in sorted list
+(: serach-delete-sorted (-> $l (List $t) $target (List $t)))
+(= (search-delete-sorted $l Nil $target) "There is no such kind of element")
+(= (search-delete-sorted $l (Cons $h $tail) $target)
+    (if ($l $target $h) "There is no such kind of element"  
+        (if (== $target $h) $tail
+            (Cons $h (search-delete-sorted $l $tail $target))
+        )
+    )
+)
+
+!(search-delete-sorted num-l (insertion-sort num-le (list)) 2)
 
 ; Search and delete in unsorted list
 (: search-delete-unsorted (-> (List $t) $target (List $t)))
@@ -87,8 +108,16 @@
 !(join Nil Nil)
 
 ; Insert at index
-(: insert (-> (List $t) $target Number))
-(= (insert ))
+;(: insert (-> (List $t) $target Number))
+(= (insert Nil $target $n)
+    (if (or (< $n 0) (> $n 0)) (Error "Index out of bound." (BadType (List Number) String)) (Cons $target Nil))
+)
+(= (insert (Cons $h $tail) $target $n) 
+    (if (== $n 0) (Cons $target (Cons $h $tail)) (Cons $h (insert $tail $target (- $n 1))))
+)
+
+!(insert (list) 15 1)
+
 
 ; pop and push
 (: pop (-> (List $t) (List $t)))
