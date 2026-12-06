@@ -79,8 +79,15 @@
 
 ; pop and push
 (: pop (-> (List $t) (List $t)))
+(= (pop Nil) (Error (pop Nil) "poping from empty list"))
+(= (pop (Cons $h $tail)) $tail)
 
-(: push (-> (List $t) (List $t)))
+(: push (-> (List $t) $target (List $t)))
+(= (push Nil $target) (Cons $target Nil))
+(= (push (Cons $h $tail) $target) (Cons $target (Cons $h $tail)) )
 
+!(pop (list))
+!(push Nil 1)
+!(push (list) 4)
 ; sort insert
 
