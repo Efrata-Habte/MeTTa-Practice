@@ -1,3 +1,6 @@
+; Recursion limit: stop runaway recursion with a StackOverflow error instead of hanging forever
+!(pragma! max-stack-depth 10000)
+
 ; Parameterized List
 (: List (-> Type Type))
 (: Nil (List $t))
@@ -19,7 +22,7 @@
 (= (num-le $a $b) (<= $a $b))
 (= (str-le $a $b) ((py-atom operator.le) $a $b))
 (= (num-l $a $b) (< $a $b))
-(= (str-l $a $b) ((py-atom operator.l) $a $b))
+(= (str-l $a $b) ((py-atom operator.lt) $a $b))
 
 ; List utility functions
 
@@ -99,10 +102,9 @@
 !(search-delete-unsorted (colors) Red)
 
 ; Join lists
-;(: join (-> (List $t) (List $t) (List $t)))
-(= (join Nil Nil) Nil)
-(= (join (Cons $h $tail) Nil) (Cons $h $tail))
-(= (join (Cons $h $tail) (Cons $a $rest)) (join (Cons $a (Cons $h $tail)) $rest))
+;(: join (-> (List $t) $l2 (List $t)))
+(= (join Nil $l2) $l2)
+(= (join (Cons $h $tail) $l2) (Cons $h (join $tail $l2)))
 
 !(join (Cons 11 (Cons 12 Nil)) (Cons 13 (Cons 14 Nil)))
 !(join Nil Nil)
