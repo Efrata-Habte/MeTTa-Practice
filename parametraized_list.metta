@@ -3,16 +3,16 @@
 (: Nil (List $t))
 (: Cons (-> $t (List $t) (List $t)))
 
+!(get-type Nil)
 !(get-type (Cons 3 (Cons 2 (Cons 1 Nil))))
 
 (: Color Type)
 (: Red Color)
 (: Green Color)
+(: Blue Color)
 
-(= (colors) (Cons Red (Cons Green (Cons Blue Nil))))
+(= (colors) (Cons Red (Cons Green (Cons Blue Nil)))) ; Blue is unknown but allowed to pretend to be a Color
 (= (list) (Cons 3 (Cons 2 (Cons 1 Nil))))
-
-!(get-type (colors)) ; Blue is unknown but allowed to pretend to be a Color
 
 ; List utility functions
 
@@ -23,9 +23,17 @@
 
 !(length (list))
 
-; Sort
-(: sort (-> (List $t) (List $t)))
-(= (sort (  )))
+; sort insert
+(: sort-insert (-> $x (List $t) (List $t)))
+(= (sort-insert $x Nil) (Cons $x Nil))
+(= (sort-insert $x (Cons $h $tail)) 
+    (if (<= $x $h) (Cons $x (Cons $h $tail)) (Cons $h (sort-insert $x $tail)))
+)
+
+; Insertion-Sort
+(: insertion-sort (-> (List $t) (List $t)))
+(= (insertion-sort Nil) Nil)
+(= (insertion-sort (Cons $h $tail)) (sort-insert $h (insertion-sort $tail)))
 
 ; Reverse
 ; (: reverse (-> (List $t) (List $t) (List $t)))  ; I don't know why but it crashes when I add this line of code
@@ -70,8 +78,13 @@
 !(search-delete-unsorted (colors) Red)
 
 ; Join lists
-(: join (-> (List $t) (List $t) (List $t) (List $t)))
-(= (join ))
+;(: join (-> (List $t) (List $t) (List $t)))
+(= (join Nil Nil) Nil)
+(= (join (Cons $h $tail) Nil) (Cons $h $tail))
+(= (join (Cons $h $tail) (Cons $a $rest)) (join (Cons $a (Cons $h $tail)) $rest))
+
+!(join (Cons 11 (Cons 12 Nil)) (Cons 13 (Cons 14 Nil)))
+!(join Nil Nil)
 
 ; Insert at index
 (: insert (-> (List $t) $target Number))
@@ -89,5 +102,5 @@
 !(pop (list))
 !(push Nil 1)
 !(push (list) 4)
-; sort insert
+
 
