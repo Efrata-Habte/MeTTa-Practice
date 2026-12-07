@@ -71,7 +71,17 @@
 !(until over100 double 1)
 
 ; curry and curry2
+(: curry (-> (-> $a $b $c) $a (-> $b $c)))
+(= ((curry $f $x1) $x2) ($f $x1 $x2))
+
+!(map (curry add 10) (Cons 1 (Cons 2 Nil)))
+
 ; compose
+(: compose (-> (-> $b $c) (-> $a $b) (-> $a $c)))
+(= ((compose $f $g )$x) ($f ($g $x)))
+
+!((compose inc double) 5)
+!(map (compose inc double) (Cons 1 (Cons 2 Nil)))
 
 ; sum
 (: sum (-> (List Number) Number))
