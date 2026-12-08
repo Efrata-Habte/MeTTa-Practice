@@ -122,9 +122,9 @@
 
 
 ; pop and push
-(: pop (-> (List $t) (List $t)))
+(: pop (-> (List $t) ($t (List $t))))
 (= (pop Nil) (Error (pop Nil) "poping from empty list"))
-(= (pop (Cons $h $tail)) $tail)
+(= (pop (Cons $h $tail)) ($h $tail))
 
 (: push (-> (List $t) $target (List $t)))
 (= (push Nil $target) (Cons $target Nil))
