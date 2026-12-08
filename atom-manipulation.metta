@@ -49,3 +49,26 @@
 )
 
 !(rm-duplicate (my-list))
+
+; Part 2 : Non-deterministic functions on atom manipulation
+
+; Find and remove
+(= (find-rm2 $x $l) 
+    (collapse (let $b (superpose $l) (if (== $b $x) (empty) $b)))
+)
+
+!(find-rm2 b (my-list))
+
+; Find and replace 
+(= (find-re2 $x $y $l)
+    (collapse (let $b (superpose $l) (if (== $b $x) $y $b)))
+)
+
+!(find-re2 b x (my-list))
+
+; Remove duplicates
+(= (rm-de2 $l)
+    (collapse (unique (superpose $l)))
+)
+
+!(rm-de2 (my-list))
