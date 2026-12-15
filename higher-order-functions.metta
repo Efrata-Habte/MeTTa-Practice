@@ -113,3 +113,6 @@
 
 !(count2 is-even (list))
 !(count2 is-even (Cons 1( Cons 3 (Cons 5 (Cons 7 Nil)))))
+
+; comments
+; 1. try to find a single definition for sum and product
